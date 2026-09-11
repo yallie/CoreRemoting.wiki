@@ -2,6 +2,7 @@
 
 ### .NET 8.0 — 2026-09-11
 
+<!-- new + Connect + Disconnect 
 ```
 
 BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9445/25H2/2025Update/HudsonValley2)
@@ -47,8 +48,11 @@ Intel Core i7-9750H CPU 2.60GHz (Max: 2.59GHz), 1 CPU, 12 logical and 6 physical
 | Property  | Websocket_Secure |     2,705.9 μs |     2,704.4 μs | 27.3438 |       - |  184.99 KB |
 | FireEvent | Websocket_Secure |     2,702.4 μs |     2,705.2 μs | 27.3438 |       - |  181.31 KB |
 
+-->
+
 ### .NET 9.0 — 2026-09-11
 
+<!-- new + Connect + Disconnect 
 ```
 
 BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9445/25H2/2025Update/HudsonValley2)
@@ -101,3 +105,4 @@ Intel Core i7-9750H CPU 2.60GHz (Max: 2.59GHz), 1 CPU, 12 logical and 6 physical
 | Method    | Websocket_Secure |     2,859.8 μs |     2,857.9 μs | 31.2500 |       - |  204.31 KB |
 | Property  | Websocket_Secure |     2,832.6 μs |     2,821.3 μs | 27.3438 |       - |  184.07 KB |
 | FireEvent | Websocket_Secure |     2,763.8 μs |     2,752.3 μs | 27.3438 |       - |  180.46 KB |
+-->
