@@ -2,7 +2,7 @@
 
 ### .NET 8.0 — 2026-09-11
 
-<!-- new + Connect + Disconnect 
+<!-- new + Connect + Disconnect ->
 ```
 
 BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9445/25H2/2025Update/HudsonValley2)
@@ -48,11 +48,11 @@ Intel Core i7-9750H CPU 2.60GHz (Max: 2.59GHz), 1 CPU, 12 logical and 6 physical
 | Property  | Websocket_Secure |     2,705.9 μs |     2,704.4 μs | 27.3438 |       - |  184.99 KB |
 | FireEvent | Websocket_Secure |     2,702.4 μs |     2,705.2 μs | 27.3438 |       - |  181.31 KB |
 
--->
+<!- -->
 
 ### .NET 9.0 — 2026-09-11
 
-<!-- new + Connect + Disconnect 
+<!-- new + Connect + Disconnect ->
 ```
 
 BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9445/25H2/2025Update/HudsonValley2)
@@ -105,4 +105,64 @@ Intel Core i7-9750H CPU 2.60GHz (Max: 2.59GHz), 1 CPU, 12 logical and 6 physical
 | Method    | Websocket_Secure |     2,859.8 μs |     2,857.9 μs | 31.2500 |       - |  204.31 KB |
 | Property  | Websocket_Secure |     2,832.6 μs |     2,821.3 μs | 27.3438 |       - |  184.07 KB |
 | FireEvent | Websocket_Secure |     2,763.8 μs |     2,752.3 μs | 27.3438 |       - |  180.46 KB |
--->
+
+<!- -->
+
+### .NET 9.0 — 2026-11-21
+
+<!-- ->
+
+```
+
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)
+Intel Core i7-9750H CPU 2.60GHz (Max: 2.59GHz), 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.303
+  [Host]     : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+
+
+```
+| Method    | Setup            | Mean           | Median         | Gen0    | Gen1    | Allocated |
+|---------- |----------------- |---------------:|---------------:|--------:|--------:|----------:|
+| **Connect**   | **NamedPipe_Plain**  |     **3,193.0 μs** |     **3,171.8 μs** | **23.4375** |       **-** | **143.86 KB** |
+| Method    | NamedPipe_Plain  |       511.7 μs |       517.2 μs | 17.5781 |       - | 113.48 KB |
+| Property  | NamedPipe_Plain  |       408.3 μs |       409.9 μs | 15.6250 |       - |  99.29 KB |
+| FireEvent | NamedPipe_Plain  |       387.9 μs |       389.8 μs | 15.6250 |  0.9766 |  97.13 KB |
+| **Connect**   | **NamedPipe_Secure** |    **10,700.8 μs** |    **10,771.4 μs** | **46.8750** |       **-** | **288.77 KB** |
+| Method    | NamedPipe_Secure |     4,073.2 μs |     4,065.1 μs | 31.2500 |       - | 199.57 KB |
+| Property  | NamedPipe_Secure |     3,009.1 μs |     3,023.9 μs | 27.3438 |       - | 179.79 KB |
+| FireEvent | NamedPipe_Secure |     4,006.8 μs |     4,006.3 μs | 27.3438 |       - | 176.26 KB |
+| **Connect**   | **Null_Plain**       |     **2,904.2 μs** |     **2,913.5 μs** | **19.5313** |  **3.9063** | **123.23 KB** |
+| Method    | Null_Plain       |       323.9 μs |       324.9 μs | 17.5781 |  0.9766 |  110.6 KB |
+| Property  | Null_Plain       |       321.1 μs |       320.4 μs | 15.6250 |  0.9766 |  96.86 KB |
+| FireEvent | Null_Plain       |       314.6 μs |       314.3 μs | 14.6484 |       - |  94.93 KB |
+| **Connect**   | **Null_Secure**      |    **10,008.1 μs** |    **10,000.9 μs** | **31.2500** |       **-** | **263.42 KB** |
+| Method    | Null_Secure      |     2,991.9 μs |     2,993.7 μs | 31.2500 |       - | 195.61 KB |
+| Property  | Null_Secure      |     3,101.7 μs |     2,843.3 μs | 27.3438 |       - | 174.11 KB |
+| FireEvent | Null_Secure      |     3,779.1 μs |     3,770.7 μs | 27.3438 |       - | 172.86 KB |
+| **Connect**   | **Quic_Plain**       |    **11,254.6 μs** |    **11,229.6 μs** | **31.2500** |       **-** | **219.44 KB** |
+| Method    | Quic_Plain       |       781.3 μs |       779.1 μs | 17.5781 |       - | 113.79 KB |
+| Property  | Quic_Plain       |       755.9 μs |       752.0 μs | 15.6250 |       - |  99.84 KB |
+| FireEvent | Quic_Plain       |       716.8 μs |       716.0 μs | 15.6250 |       - |   97.5 KB |
+| **Connect**   | **Quic_Secure**      |    **17,628.3 μs** |    **17,676.4 μs** | **31.2500** |       **-** | **370.39 KB** |
+| Method    | Quic_Secure      |     3,614.5 μs |     3,622.9 μs | 31.2500 |       - | 200.01 KB |
+| Property  | Quic_Secure      |     3,522.1 μs |     3,531.6 μs | 23.4375 |       - | 180.26 KB |
+| FireEvent | Quic_Secure      |     4,343.5 μs |     4,345.5 μs | 23.4375 |       - | 176.72 KB |
+| **Connect**   | **Tcp_Plain**        | **2,103,927.6 μs** | **2,103,230.2 μs** |       **-** |       **-** | **417.22 KB** |
+| Method    | Tcp_Plain        |       593.3 μs |       592.1 μs | 17.5781 |       - | 114.98 KB |
+| Property  | Tcp_Plain        |       522.3 μs |       517.6 μs | 15.6250 |       - | 100.63 KB |
+| FireEvent | Tcp_Plain        |       476.8 μs |       476.5 μs | 15.6250 |       - |  98.46 KB |
+| **Connect**   | **Tcp_Secure**       | **2,108,930.9 μs** | **2,107,253.5 μs** |       **-** |       **-** | **538.27 KB** |
+| Method    | Tcp_Secure       |     3,120.0 μs |     3,141.3 μs | 31.2500 |       - | 201.06 KB |
+| Property  | Tcp_Secure       |     3,574.7 μs |     3,550.7 μs | 23.4375 |       - | 181.28 KB |
+| FireEvent | Tcp_Secure       |     3,890.0 μs |     3,883.7 μs | 23.4375 |       - | 177.76 KB |
+| **Connect**   | **Websocket_Plain**  |     **5,705.9 μs** |     **5,610.0 μs** | **31.2500** | **15.6250** | **236.78 KB** |
+| Method    | Websocket_Plain  |       497.0 μs |       495.8 μs | 17.5781 |       - | 117.14 KB |
+| Property  | Websocket_Plain  |       456.5 μs |       457.1 μs | 15.6250 |       - | 102.47 KB |
+| FireEvent | Websocket_Plain  |       434.8 μs |       433.1 μs | 15.6250 |       - | 100.19 KB |
+| **Connect**   | **Websocket_Secure** |    **13,140.4 μs** |    **12,074.2 μs** | **62.5000** |       **-** | **379.25 KB** |
+| Method    | Websocket_Secure |     2,964.1 μs |     2,960.8 μs | 31.2500 |       - | 204.42 KB |
+| Property  | Websocket_Secure |     3,019.4 μs |     3,035.3 μs | 27.3438 |       - |  184.2 KB |
+| FireEvent | Websocket_Secure |     4,074.8 μs |     4,069.3 μs | 27.3438 |       - | 180.57 KB |
+
+<!- -->
