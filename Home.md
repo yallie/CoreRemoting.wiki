@@ -1,5 +1,3 @@
-## Benchmarks
-
 ### .NET 8.0 — 2026-09-11
 
 <!-- new + Connect + Disconnect ->
