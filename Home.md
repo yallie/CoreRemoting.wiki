@@ -1,6 +1,6 @@
 ### .NET 8.0 — 2026-09-11
 
-<!-- new + Connect + Disconnect ->
+<!- new + Connect + Disconnect ->
 ```
 
 BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9445/25H2/2025Update/HudsonValley2)
