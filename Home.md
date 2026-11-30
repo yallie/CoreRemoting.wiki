@@ -164,3 +164,62 @@ Intel Core i7-9750H CPU 2.60GHz (Max: 2.59GHz), 1 CPU, 12 logical and 6 physical
 | FireEvent | Websocket_Secure |     4,074.8 μs |     4,069.3 μs | 27.3438 |       - | 180.57 KB |
 
 <!- -->
+
+### .NET 9.0 — 2026-11-30
+
+<!- ->
+
+```
+
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)
+Intel Core i7-9750H CPU 2.60GHz (Max: 2.59GHz), 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.303
+  [Host]     : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+
+
+```
+| Method    | Setup            | Mean           | Gen0    | Gen1    | Allocated |
+|---------- |----------------- |---------------:|--------:|--------:|----------:|
+| **Connect**   | **NamedPipe_Plain**  |     **3,149.6 μs** | **23.4375** |       **-** | **153.45 KB** |
+| Method    | NamedPipe_Plain  |       437.8 μs | 17.5781 |       - | 114.24 KB |
+| Property  | NamedPipe_Plain  |       386.6 μs | 15.6250 |  0.9766 | 100.05 KB |
+| FireEvent | NamedPipe_Plain  |       394.5 μs | 15.6250 |       - |  97.89 KB |
+| **Connect**   | **NamedPipe_Secure** |     **8,662.4 μs** | **46.8750** |       **-** |  **313.9 KB** |
+| Method    | NamedPipe_Secure |     2,180.5 μs | 27.3438 |       - | 177.15 KB |
+| Property  | NamedPipe_Secure |     2,132.2 μs | 23.4375 |       - | 159.95 KB |
+| FireEvent | NamedPipe_Secure |     2,124.7 μs | 23.4375 |       - | 157.08 KB |
+| **Connect**   | **Null_Plain**       |     **2,536.0 μs** | **15.6250** |  **7.8125** | **127.91 KB** |
+| Method    | Null_Plain       |       283.7 μs | 17.5781 |  0.9766 | 110.62 KB |
+| Property  | Null_Plain       |       250.9 μs | 15.6250 |  0.9766 |  96.89 KB |
+| FireEvent | Null_Plain       |       247.4 μs | 14.6484 |       - |  94.95 KB |
+| **Connect**   | **Null_Secure**      |     **8,021.7 μs** | **31.2500** |       **-** | **253.25 KB** |
+| Method    | Null_Secure      |     1,947.4 μs | 27.3438 |       - | 172.47 KB |
+| Property  | Null_Secure      |     1,901.5 μs | 23.4375 |       - | 155.71 KB |
+| FireEvent | Null_Secure      |     1,893.7 μs | 23.4375 |       - | 152.94 KB |
+| **Connect**   | **Quic_Plain**       |     **8,980.3 μs** | **31.2500** |       **-** | **231.59 KB** |
+| Method    | Quic_Plain       |       610.8 μs | 17.5781 |       - | 114.67 KB |
+| Property  | Quic_Plain       |       600.1 μs | 15.6250 |       - | 100.42 KB |
+| FireEvent | Quic_Plain       |       596.0 μs | 15.6250 |       - |  98.25 KB |
+| **Connect**   | **Quic_Secure**      |    **14,815.1 μs** | **31.2500** |       **-** | **364.65 KB** |
+| Method    | Quic_Secure      |     2,456.5 μs | 27.3438 |       - | 177.62 KB |
+| Property  | Quic_Secure      |     2,402.6 μs | 23.4375 |       - | 160.39 KB |
+| FireEvent | Quic_Secure      |     2,380.2 μs | 23.4375 |       - | 157.53 KB |
+| **Connect**   | **Tcp_Plain**        | **2,106,850.3 μs** |       **-** |       **-** | **433.64 KB** |
+| Method    | Tcp_Plain        |       467.0 μs | 17.5781 |       - |    115 KB |
+| Property  | Tcp_Plain        |       424.1 μs | 15.6250 |       - | 100.81 KB |
+| FireEvent | Tcp_Plain        |       413.0 μs | 15.6250 |       - |  98.64 KB |
+| **Connect**   | **Tcp_Secure**       | **2,111,778.1 μs** |       **-** |       **-** | **554.88 KB** |
+| Method    | Tcp_Secure       |     2,187.8 μs | 27.3438 |       - | 177.91 KB |
+| Property  | Tcp_Secure       |     2,168.0 μs | 23.4375 |       - | 160.72 KB |
+| FireEvent | Tcp_Secure       |     2,159.6 μs | 23.4375 |       - | 157.84 KB |
+| **Connect**   | **Websocket_Plain**  |     **4,633.0 μs** | **39.0625** |  **7.8125** | **241.66 KB** |
+| Method    | Websocket_Plain  |       449.1 μs | 17.5781 |       - | 117.16 KB |
+| Property  | Websocket_Plain  |       409.2 μs | 15.6250 |       - |  102.6 KB |
+| FireEvent | Websocket_Plain  |       399.7 μs | 15.6250 |  0.9766 | 100.39 KB |
+| **Connect**   | **Websocket_Secure** |    **10,213.0 μs** | **62.5000** | **15.6250** | **377.71 KB** |
+| Method    | Websocket_Secure |     2,173.9 μs | 27.3438 |       - | 181.27 KB |
+| Property  | Websocket_Secure |     2,125.5 μs | 23.4375 |       - | 163.63 KB |
+| FireEvent | Websocket_Secure |     2,141.2 μs | 23.4375 |       - | 160.65 KB |
+
+<!- ->
